@@ -1012,22 +1012,24 @@ nav a[href="/"] img {
 }
 /* END HERO CUTOUT EXPERIMENT */
 
-/* Shop photographs: one square mask, independent from the ingredient artwork. */
+/* Shop photographs: softly feathered rounded rectangles. */
 .shop-grid .product-card-photo { background: #fff; }
 .shop-grid .product-card-photo .product-image { background: transparent; overflow: visible; }
 .shop-grid .product-photo-stage { position: relative; width: 100%; aspect-ratio: 1; }
 .shop-grid .product-photo-circle {
   position: absolute;
-  width: 82%;
-  aspect-ratio: 1;
-  left: 1%;
-  top: 9%;
-  border-radius: 50%;
+  width: 72%;
+  aspect-ratio: 1000 / 1150;
+  left: 5%;
+  top: 5%;
+  border-radius: 24px;
   overflow: hidden;
-  /* Contain the 1000x1150 photos; fade out before their inset side edges.
-     This retains the original background above and below the whole jar. */
-  -webkit-mask-image: radial-gradient(circle closest-side, #000 77%, #000c 80%, #0005 83%, transparent 86%);
-  mask-image: radial-gradient(circle closest-side, #000 77%, #000c 80%, #0005 83%, transparent 86%);
+  -webkit-mask-image: url('/images/shop-photo-mask.svg');
+  mask-image: url('/images/shop-photo-mask.svg');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 .shop-grid .product-photo-circle > .shop-jar {
   display: block;
@@ -1133,4 +1135,12 @@ footer { grid-template-columns: 1.2fr .8fr 1fr auto; }
   footer { grid-template-columns: 1fr 1fr; }
   footer .demo-note { grid-column: 1; }
   .footer-social { grid-column: 2; align-self: center; flex-wrap: wrap; }
+}
+
+/* Clear product heading above the home page tagline. */
+.home-hero .hero-title { font-size: clamp(32px, 3.2vw, 44px); letter-spacing: -1px; margin: 0 0 18px; }
+.home-hero .hero-headline { font-size: clamp(42px, 5.2vw, 72px); letter-spacing: -2px; margin: 23px 0; }
+.home-hero .hero-headline em { color: #637555; }
+@media (max-width: 760px) {
+  .home-hero .hero-headline { font-size: 54px; }
 }
